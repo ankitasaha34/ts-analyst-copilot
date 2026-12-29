@@ -115,7 +115,7 @@ Please fix the SQL query. Return only the corrected SQL, no explanation."""
         user_message = question
 
     response = client.messages.create(
-        model="claude-sonnet-4-5",
+        model="claude-sonnet-4-6",
         max_tokens=500,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_message}]
