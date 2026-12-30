@@ -145,7 +145,7 @@ Be specific about the numbers. Write like a senior T&S analyst explaining findin
 Do not mention SQL."""
 
     response = client.messages.create(
-        model="claude-sonnet-4-5",
+        model=""claude-sonnet-5-6",
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}]
     )
