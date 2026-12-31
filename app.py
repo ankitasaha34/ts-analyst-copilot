@@ -129,8 +129,10 @@ Please fix the SQL query. Return only the corrected SQL, no explanation."""
     return sql.strip()
 
 def generate_explanation(question, sql, df):
-    """Generate plain English explanation of query results"""
+    """Generate plain English explanation of query results."""
+
     sample = df.head(5).to_string(index=False)
+
     prompt = f"""A T&S analyst asked: "{question}"
 
 The SQL query was:
@@ -146,13 +148,18 @@ Do not mention SQL."""
 
     response = client.messages.create(
         model="claude-sonnet-5-6",
-        max_tokens=200,
+        max_tokens=2048,
+        output_config={"effort": "low"},
         messages=[{"role": "user", "content": prompt}]
     )
-    return "\n".join(
-    block.text
-    for block in response.content
-    if block.type == "text").strip()
+
+    insight = "\n".join(
+        block.text
+        for block in response.content
+        if block.type == "text"
+    ).strip()
+
+    return insight or "Unable to generate insight. Please retry."
 
 # ── Chart auto-detection ──────────────────────────────────────────
 def auto_chart(df, question):
