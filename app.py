@@ -149,7 +149,10 @@ Do not mention SQL."""
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}]
     )
-    return response.content[0].text.strip()
+    return "\n".join(
+    block.text
+    for block in response.content
+    if block.type == "text").strip()
 
 # ── Chart auto-detection ──────────────────────────────────────────
 def auto_chart(df, question):
